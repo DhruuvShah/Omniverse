@@ -1,0 +1,168 @@
+// Stable IDs preserve saved progress when entries move.
+const chapters = [
+{"chapter":"Early DC","name":"Serials and television","era":"Released","items":[
+  {"id":0,"title":"Batman","year":1943,"type":"Theatrical Serial","world":"Earth-Unknown","category":"Early DC","oldKey":"Batman_1943","previous":[],"poster":"d0.webp"},
+  {"id":1,"title":"Batman and Robin","year":1949,"type":"Theatrical Serial","world":"Earth-Unknown","category":"Early DC","oldKey":"BatmanandRobin_1949","previous":[],"poster":"d1.webp"},
+  {"id":2,"title":"Adventures of Superman","year":1952,"type":"Series","world":"Earth-Unknown","category":"Early DC","oldKey":"AdventuresofSuperman_1952","previous":[],"poster":"d2.webp"},
+  {"id":3,"title":"Batman '66","year":1966,"type":"Series","world":"Earth-66","category":"Early DC","oldKey":"Batman66_1966","previous":[],"poster":"d3.webp"},
+  {"id":4,"title":"Batman '66 Movie","year":1966,"type":"Movie","world":"Earth-66","category":"Early DC","oldKey":"Batman66Movie_1966","previous":[],"poster":"d4.webp"},
+  {"id":5,"title":"Wonder Woman","year":1975,"type":"Series","world":"Earth-76","category":"Early DC","oldKey":"WonderWoman_1975","previous":[],"poster":"d5.webp"}
+]},
+{"chapter":"Superman","name":"","era":"Released","items":[
+  {"id":6,"title":"Superman: The Movie","year":1978,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"SupermanTheMovie_1978","previous":[],"poster":"d6.webp"},
+  {"id":7,"title":"Superman II","year":1980,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"SupermanII_1980","previous":[],"poster":"d7.webp"},
+  {"id":8,"title":"Superman II: The Richard Donner Cut","year":2006,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"SupermanIITheRichardDonnerCut_2006","previous":[],"poster":"d8.webp"},
+  {"id":9,"title":"Superman III","year":1983,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"SupermanIII_1983","previous":[],"poster":"d9.webp"},
+  {"id":10,"title":"Supergirl","year":1984,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"Supergirl_1984","previous":[],"poster":"d10.webp"},
+  {"id":11,"title":"Superman IV: The Quest for Peace","year":1987,"type":"Movie","world":"Earth-78","category":"Superman","oldKey":"SupermanIVTheQuestforPeace_1987","previous":[],"poster":"d11.webp"},
+  {"id":12,"title":"Superman Returns","year":2006,"type":"Movie","world":"Earth-96","category":"Superman","oldKey":"SupermanReturns_2006","previous":[],"poster":"d12.webp"}
+]},
+{"chapter":"Batman","name":"Gotham on film","era":"Released","items":[
+  {"id":13,"title":"Batman","year":1989,"type":"Movie","world":"Earth-89","category":"Batman","oldKey":"Batman_1989","previous":[],"poster":"d13.webp"},
+  {"id":14,"title":"Batman Returns","year":1992,"type":"Movie","world":"Earth-89","category":"Batman","oldKey":"BatmanReturns_1992","previous":[],"poster":"d14.webp"},
+  {"id":15,"title":"Batman Forever","year":1995,"type":"Movie","world":"Earth-89","category":"Batman","oldKey":"BatmanForever_1995","previous":[],"poster":"d15.webp"},
+  {"id":16,"title":"Batman & Robin","year":1997,"type":"Movie","world":"Earth-89","category":"Batman","oldKey":"BatmanRobin_1997","previous":[],"poster":"d16.webp"}
+]},
+{"chapter":"DC Animated Universe","name":"","era":"Released","items":[
+  {"id":17,"title":"Batman: The Animated Series","year":1992,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"BatmanTheAnimatedSeries_1992","previous":[],"poster":"d17.webp"},
+  {"id":18,"title":"Batman: Mask of the Phantasm","year":1993,"type":"Movie","world":"Earth-12","category":"DC Animated Universe","oldKey":"BatmanMaskofthePhantasm_1993","previous":[],"poster":"d18.webp"},
+  {"id":19,"title":"Superman: The Animated Series","year":1996,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"SupermanTheAnimatedSeries_1996","previous":[],"poster":"d19.webp"},
+  {"id":20,"title":"The New Batman Adventures","year":1997,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"TheNewBatmanAdventures_1997","previous":[],"poster":"d20.webp"},
+  {"id":21,"title":"Batman Beyond","year":1999,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"BatmanBeyond_1999","previous":[],"poster":"d21.webp"},
+  {"id":22,"title":"Batman Beyond: Return of the Joker","year":2000,"type":"Movie","world":"Earth-12","category":"DC Animated Universe","oldKey":"BatmanBeyondReturnoftheJoker_2000","previous":[],"poster":"d22.webp"},
+  {"id":23,"title":"Static Shock","year":2000,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"StaticShock_2000","previous":[],"poster":"d23.webp"},
+  {"id":24,"title":"The Zeta Project","year":2001,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"TheZetaProject_2001","previous":[],"poster":"d24.webp"},
+  {"id":25,"title":"Justice League","year":2001,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"JusticeLeague_2001","previous":[],"poster":"d25.webp"},
+  {"id":26,"title":"Justice League Unlimited","year":2004,"type":"Series","world":"Earth-12","category":"DC Animated Universe","oldKey":"JusticeLeagueUnlimited_2004","previous":[],"poster":"d26.webp"},
+  {"id":27,"title":"Batman and Harley Quinn","year":2017,"type":"Movie","world":"Earth-12","category":"DC Animated Universe","oldKey":"BatmanandHarleyQuinn_2017","previous":[],"poster":"d27.webp"},
+  {"id":28,"title":"JL vs the Fatal Five","year":2019,"type":"Movie","world":"Earth-12","category":"DC Animated Universe","oldKey":"JLvstheFatalFive_2019","previous":[],"poster":"d28.webp"}
+]},
+{"chapter":"The Dark Knight","name":"","era":"Released","items":[
+  {"id":29,"title":"Batman Begins","year":2005,"type":"Movie","world":"Earth-Nolan","category":"The Dark Knight","oldKey":"BatmanBegins_2005","previous":[],"poster":"d29.webp"},
+  {"id":30,"title":"The Dark Knight","year":2008,"type":"Movie","world":"Earth-Nolan","category":"The Dark Knight","oldKey":"TheDarkKnight_2008","previous":[],"poster":"d30.webp"},
+  {"id":31,"title":"The Dark Knight Rises","year":2012,"type":"Movie","world":"Earth-Nolan","category":"The Dark Knight","oldKey":"TheDarkKnightRises_2012","previous":[],"poster":"d31.webp"}
+]},
+{"chapter":"Standalone stories","name":"","era":"Released","items":[
+  {"id":36,"title":"Swamp Thing","year":1982,"type":"Movie","world":"Elseworlds","category":"Standalone stories","oldKey":"SwampThing_1982","previous":[],"poster":"d36.webp"},
+  {"id":37,"title":"The Return of Swamp Thing","year":1989,"type":"Movie","world":"Elseworlds","category":"Standalone stories","oldKey":"SwampThingReturns_1989","previous":[],"poster":"d37.webp"},
+  {"id":34,"title":"Constantine","year":2005,"type":"Movie","world":"Elseworlds","category":"Standalone stories","oldKey":"Constantine_2005","previous":[],"poster":"d34.webp"},
+  {"id":35,"title":"V for Vendetta","year":2005,"type":"Movie","world":"Elseworlds","category":"Standalone stories","oldKey":"VforVendetta_2005","previous":[],"poster":"d35.webp"},
+  {"id":32,"title":"Watchmen","year":2009,"type":"Movie","world":"Earth-Watchmen","category":"Standalone stories","oldKey":"Watchmen_2009","previous":[],"poster":"d32.webp"},
+  {"id":33,"title":"Watchmen (HBO)","year":2019,"type":"Series","world":"Earth-Watchmen","category":"Standalone stories","oldKey":"WatchmenHBO_2019","previous":[],"poster":"d33.webp"},
+  {"id":41,"title":"Smallville","year":2001,"type":"Series","world":"Earth-167","category":"Standalone stories","oldKey":"Smallville_2001","previous":[],"poster":"d41.webp"},
+  {"id":42,"title":"Gotham","year":2014,"type":"Series","world":"Earth-Gotham","category":"Standalone stories","oldKey":"Gotham_2014","previous":[],"poster":"d42.webp"},
+  {"id":43,"title":"Pennyworth","year":2019,"type":"Series","world":"Earth-Gotham","category":"Standalone stories","oldKey":"Pennyworth_2019","previous":[],"poster":"d43.webp"},
+  {"id":44,"title":"Krypton","year":2018,"type":"Series","world":"Earth-Krypton","category":"Standalone stories","oldKey":"Krypton_2018","previous":[],"poster":"d44.webp"},
+  {"id":38,"title":"Lucifer","year":2016,"type":"Series","world":"Earth-666","category":"Standalone stories","oldKey":"Lucifer_2016","previous":[],"poster":"d38.webp"},
+  {"id":40,"title":"Preacher","year":2016,"type":"Series","world":"Vertigo","category":"Standalone stories","oldKey":"Preacher_2016","previous":[],"poster":"d40.webp"},
+  {"id":39,"title":"The Sandman","year":2022,"type":"Series","world":"Vertigo","category":"Standalone stories","oldKey":"TheSandman_2022","previous":[],"poster":"d39.webp"},
+  {"id":112,"title":"Titans","year":2018,"type":"Series","world":"Standalone stories","category":"Standalone stories","oldKey":"Titans_2018","previous":[],"poster":"d112.webp"},
+  {"id":113,"title":"Doom Patrol","year":2019,"type":"Series","world":"Standalone stories","category":"Standalone stories","oldKey":"DoomPatrol_2019","previous":[],"poster":"d113.webp"}
+]},
+{"chapter":"Arrowverse","name":"Series and crossovers","era":"Released","items":[
+  {"id":45,"title":"Arrow","year":2012,"type":"Series","world":"Earth-1","category":"Arrowverse","oldKey":"Arrow_2012","previous":[],"note":"Start with Arrow seasons 1 and 2. From season 3, alternate with The Flash in airdate order.","poster":"d45.webp"},
+  {"id":46,"title":"The Flash","year":2014,"type":"Series","world":"Earth-1","category":"Arrowverse","oldKey":"TheFlash_2014","previous":[],"note":"Start alongside Arrow season 3. Pause for crossover blocks as they appear below.","poster":"d46.webp"},
+  {"id":47,"title":"Constantine","year":2014,"type":"Series","world":"Earth-1","category":"Arrowverse","oldKey":"Constantine_2014","previous":[],"poster":"d47.webp"},
+  {"id":48,"title":"Supergirl","year":2015,"type":"Series","world":"Earth-38","category":"Arrowverse","oldKey":"Supergirl_2015","previous":[],"poster":"d48.webp"},
+  {"id":49,"title":"Vixen","year":2015,"type":"Web Series","world":"Earth-1","category":"Arrowverse","oldKey":"Vixen_2015","previous":[],"poster":"d49.webp"},
+  {"id":50,"title":"Legends of Tomorrow","year":2016,"type":"Series","world":"Earth-1","category":"Arrowverse","oldKey":"LegendsofTomorrow_2016","previous":[],"poster":"d50.webp"},
+  {"id":51,"title":"Invasion! Crossover","year":2016,"type":"Crossover","world":"Earth-1","category":"Arrowverse","oldKey":"InvasionCrossover_2016","previous":[],"note":"Supergirl S2 E8 leads into The Flash S3 E8, Arrow S5 E8 and Legends of Tomorrow S2 E7.","poster":"d46.webp"},
+  {"id":52,"title":"Crisis on Earth-X","year":2017,"type":"Crossover","world":"Earth-1","category":"Arrowverse","oldKey":"CrisisonEarthX_2017","previous":[],"note":"Supergirl S3 E8 → Arrow S6 E8 → The Flash S4 E8 → Legends of Tomorrow S3 E8.","poster":"d48.webp"},
+  {"id":53,"title":"Black Lightning","year":2018,"type":"Series","world":"Earth-BlackLightning","category":"Arrowverse","oldKey":"BlackLightning_2018","previous":[],"poster":"d53.webp"},
+  {"id":54,"title":"Elseworlds Crossover","year":2018,"type":"Crossover","world":"Earth-1","category":"Arrowverse","oldKey":"ElseworldsCrossover_2018","previous":[],"note":"The Flash S5 E9 → Arrow S7 E9 → Supergirl S4 E9.","poster":"d46.webp"},
+  {"id":55,"title":"Batwoman","year":2019,"type":"Series","world":"Earth-1","category":"Arrowverse","oldKey":"Batwoman_2019","previous":[],"poster":"d55.webp"},
+  {"id":56,"title":"Crisis on Infinite Earths","year":2019,"type":"Crossover","world":"Multiverse","category":"Arrowverse","oldKey":"CrisisonInfiniteEarths_2019","previous":[],"note":"Supergirl S5 E9 → Batwoman S1 E9 → The Flash S6 E9 → Arrow S8 E8 → Legends of Tomorrow, Crisis special.","poster":"d48.webp"},
+  {"id":57,"title":"Post-Crisis Arrowverse","year":2020,"type":"Series","world":"Earth-Prime","category":"Arrowverse","oldKey":"PostCrisisArrowverse_2020","previous":[],"note":"Finish the remaining episodes of each Arrowverse series in release order.","poster":"d45.webp"},
+  {"id":59,"title":"Stargirl","year":2020,"type":"Series","world":"Earth-2","category":"Arrowverse","oldKey":"Stargirl_2020","previous":[],"poster":"d59.webp"},
+  {"id":58,"title":"Superman & Lois","year":2021,"type":"Series","world":"Earth-Standalone","category":"Arrowverse","oldKey":"SupermanLois_2021","previous":[],"poster":"d58.webp"},
+  {"id":60,"title":"Naomi","year":2022,"type":"Series","world":"Earth-Naomi","category":"Arrowverse","oldKey":"Naomi_2022","previous":[],"poster":"d60.webp"}
+]},
+{"chapter":"DC Extended Universe","name":"","era":"Released","items":[
+  {"id":61,"title":"Man of Steel","year":2013,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"ManofSteel_2013","previous":[],"poster":"d61.webp"},
+  {"id":62,"title":"Batman v Superman: Dawn of Justice","year":2016,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"BatmanvSuperman_2016","previous":[],"poster":"d62.webp"},
+  {"id":63,"title":"Suicide Squad","year":2016,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"SuicideSquad_2016","previous":[],"poster":"d63.webp"},
+  {"id":64,"title":"Wonder Woman","year":2017,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"WonderWoman_2017","previous":[],"poster":"d64.webp"},
+  {"id":106,"title":"Justice League","year":2017,"type":"Movie","world":"DC Extended Universe","category":"DC Extended Universe","oldKey":"JusticeLeague_2017","previous":[],"poster":"d106.webp"},
+  {"id":65,"title":"Zack Snyder's Justice League","year":2021,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"ZackSnydersJusticeLeague_2021","previous":[],"note":"An alternate cut of the Justice League story.","poster":"d65.webp"},
+  {"id":66,"title":"Aquaman","year":2018,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"Aquaman_2018","previous":[],"poster":"d66.webp"},
+  {"id":67,"title":"Shazam!","year":2019,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"Shazam_2019","previous":[],"poster":"d67.webp"},
+  {"id":68,"title":"Birds of Prey","year":2020,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"BirdsofPrey_2020","previous":[],"poster":"d68.webp"},
+  {"id":69,"title":"Wonder Woman 1984","year":2020,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"WonderWoman1984_2020","previous":[],"poster":"d69.webp"},
+  {"id":70,"title":"The Suicide Squad","year":2021,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"TheSuicideSquad_2021","previous":[],"poster":"d70.webp"},
+  {"id":71,"title":"Peacemaker (Season 1)","year":2022,"type":"Series","world":"DCEU","category":"DC Extended Universe","oldKey":"Peacemaker_2022","previous":[],"poster":"d71.webp"},
+  {"id":72,"title":"Black Adam","year":2022,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"BlackAdam_2022","previous":[],"poster":"d72.webp"},
+  {"id":73,"title":"Shazam! Fury of the Gods","year":2023,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"ShazamFuryoftheGods_2023","previous":[],"poster":"d73.webp"},
+  {"id":74,"title":"The Flash","year":2023,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"TheFlash_2023","previous":[],"poster":"d74.webp"},
+  {"id":75,"title":"Blue Beetle","year":2023,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"BlueBeetle_2023","previous":[],"poster":"d75.webp"},
+  {"id":76,"title":"Aquaman and the Lost Kingdom","year":2023,"type":"Movie","world":"DCEU","category":"DC Extended Universe","oldKey":"AquamanandtheLostKingdom_2023","previous":[],"poster":"d76.webp"}
+]},
+{"chapter":"Animated films","name":"The Flashpoint timeline","era":"Released","items":[
+  {"id":77,"title":"The Flashpoint Paradox","year":2013,"type":"Movie","world":"DCAMU","category":"Animated films","oldKey":"TheFlashpointParadox_2013","previous":[],"poster":"d77.webp"},
+  {"id":78,"title":"Justice League: War","year":2014,"type":"Movie","world":"DCAMU","category":"Animated films","oldKey":"TheDCAMUSaga_2014","previous":[],"poster":"d78.webp"},
+  {"id":114,"title":"Son of Batman","year":2014,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"SonofBatman_2014","previous":[],"poster":"d114.webp"},
+  {"id":115,"title":"Justice League: Throne of Atlantis","year":2015,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"JusticeLeagueThroneofAtlantis_2015","previous":[],"poster":"d115.webp"},
+  {"id":116,"title":"Batman vs. Robin","year":2015,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"BatmanvsRobin_2015","previous":[],"poster":"d116.webp"},
+  {"id":117,"title":"Batman: Bad Blood","year":2016,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"BatmanBadBlood_2016","previous":[],"poster":"d117.webp"},
+  {"id":118,"title":"Justice League vs. Teen Titans","year":2016,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"JusticeLeaguevsTeenTitans_2016","previous":[],"poster":"d118.webp"},
+  {"id":119,"title":"Justice League Dark","year":2017,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"JusticeLeagueDark_2017","previous":[],"poster":"d119.webp"},
+  {"id":120,"title":"Teen Titans: The Judas Contract","year":2017,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"TeenTitansTheJudasContract_2017","previous":[],"poster":"d120.webp"},
+  {"id":121,"title":"Suicide Squad: Hell to Pay","year":2018,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"SuicideSquadHelltoPay_2018","previous":[],"poster":"d121.webp"},
+  {"id":122,"title":"The Death of Superman","year":2018,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"TheDeathofSuperman_2018","previous":[],"poster":"d122.webp"},
+  {"id":123,"title":"Constantine: City of Demons","year":2018,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"ConstantineCityofDemons_2018","previous":[],"poster":"d123.webp"},
+  {"id":124,"title":"Reign of the Supermen","year":2019,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"ReignoftheSupermen_2019","previous":[],"poster":"d124.webp"},
+  {"id":125,"title":"Batman: Hush","year":2019,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"BatmanHush_2019","previous":[],"poster":"d125.webp"},
+  {"id":126,"title":"Wonder Woman: Bloodlines","year":2019,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"WonderWomanBloodlines_2019","previous":[],"poster":"d126.webp"},
+  {"id":79,"title":"Justice League Dark: Apokolips War","year":2020,"type":"Movie","world":"DCAMU","category":"Animated films","oldKey":"JusticeLeagueDarkApokolipsWar_2020","previous":[],"poster":"d79.webp"},
+  {"id":135,"title":"Constantine: The House of Mystery","year":2022,"type":"Movie","world":"Animated films","category":"Animated films","oldKey":"ConstantineTheHouseofMystery_2022","previous":[],"poster":"d135.webp"}
+]},
+{"chapter":"Tomorrowverse","name":"","era":"Released","items":[
+  {"id":80,"title":"Superman: Man of Tomorrow","year":2020,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"TheTomorrowverseSaga_2020","previous":[],"poster":"d80.webp"},
+  {"id":127,"title":"Justice Society: World War II","year":2021,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"JusticeSocietyWorldWarII_2021","previous":[],"poster":"d127.webp"},
+  {"id":128,"title":"Batman: The Long Halloween, Part 1","year":2021,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"BatmanTheLongHalloweenPart1_2021","previous":[],"poster":"d128.webp"},
+  {"id":129,"title":"Batman: The Long Halloween, Part 2","year":2021,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"BatmanTheLongHalloweenPart2_2021","previous":[],"poster":"d129.webp"},
+  {"id":130,"title":"Green Lantern: Beware My Power","year":2022,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"GreenLanternBewareMyPower_2022","previous":[],"poster":"d130.webp"},
+  {"id":131,"title":"Legion of Super-Heroes","year":2023,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"LegionofSuperHeroes_2023","previous":[],"poster":"d131.webp"},
+  {"id":132,"title":"Justice League: Warworld","year":2023,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"JusticeLeagueWarworld_2023","previous":[],"poster":"d132.webp"},
+  {"id":81,"title":"Justice League: Crisis on Infinite Earths, Part 1","year":2024,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"JusticeLeagueCrisisonInfiniteEarths_2024","previous":[],"poster":"d81.webp"},
+  {"id":133,"title":"Justice League: Crisis on Infinite Earths, Part 2","year":2024,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"JusticeLeagueCrisisonInfiniteEarthsPart2_2024","previous":[],"poster":"d133.webp"},
+  {"id":134,"title":"Justice League: Crisis on Infinite Earths, Part 3","year":2024,"type":"Movie","world":"Tomorrowverse","category":"Tomorrowverse","oldKey":"JusticeLeagueCrisisonInfiniteEarthsPart3_2024","previous":[],"poster":"d134.webp"}
+]},
+{"chapter":"More animation","name":"","era":"Released","items":[
+  {"id":83,"title":"Teen Titans","year":2003,"type":"Series","world":"Earth-TeenTitans","category":"More animation","oldKey":"TeenTitans_2003","previous":[],"poster":"d83.webp"},
+  {"id":88,"title":"The Batman","year":2004,"type":"Series","world":"Various","category":"More animation","oldKey":"BatmanAnimations_2004","previous":[],"poster":"d88.webp"},
+  {"id":85,"title":"Young Justice","year":2010,"type":"Series","world":"Earth-16","category":"More animation","oldKey":"YoungJustice_2010","previous":[],"poster":"d85.webp"},
+  {"id":86,"title":"Green Lantern: The Animated Series","year":2011,"type":"Series","world":"Earth-GL","category":"More animation","oldKey":"GreenLanternTheAnimatedSeries_2011","previous":[],"poster":"d86.webp"},
+  {"id":84,"title":"Teen Titans Go!","year":2013,"type":"Series","world":"Earth-TeenTitansGo","category":"More animation","oldKey":"TeenTitansGo_2013","previous":[],"poster":"d84.webp"},
+  {"id":87,"title":"Harley Quinn","year":2019,"type":"Series","world":"Elseworlds","category":"More animation","oldKey":"HarleyQuinn_2019","previous":[],"poster":"d87.webp"},
+  {"id":89,"title":"My Adventures with Superman","year":2023,"type":"Series","world":"Elseworlds","category":"More animation","oldKey":"MyAdventureswithSuperman_2023","previous":[],"poster":"d89.webp"},
+  {"id":107,"title":"Batman: Under the Red Hood","year":2010,"type":"Movie","world":"More animation","category":"More animation","oldKey":"BatmanUndertheRedHood_2010","previous":[],"poster":"d107.webp"},
+  {"id":111,"title":"Batman: Year One","year":2011,"type":"Movie","world":"More animation","category":"More animation","oldKey":"BatmanYearOne_2011","previous":[],"poster":"d111.webp"},
+  {"id":109,"title":"Batman: The Dark Knight Returns, Part 1","year":2012,"type":"Movie","world":"More animation","category":"More animation","oldKey":"BatmanTheDarkKnightReturnsPart1_2012","previous":[],"poster":"d109.webp"},
+  {"id":110,"title":"Batman: The Dark Knight Returns, Part 2","year":2013,"type":"Movie","world":"More animation","category":"More animation","oldKey":"BatmanTheDarkKnightReturnsPart2_2013","previous":[],"poster":"d110.webp"},
+  {"id":108,"title":"Batman: The Killing Joke","year":2016,"type":"Movie","world":"More animation","category":"More animation","oldKey":"BatmanTheKillingJoke_2016","previous":[],"poster":"d108.webp"},
+  {"id":136,"title":"Catwoman: Hunted","year":2022,"type":"Movie","world":"More animation","category":"More animation","oldKey":"CatwomanHunted_2022","previous":[],"poster":"d136.webp"},
+  {"id":137,"title":"DC League of Super-Pets","year":2022,"type":"Movie","world":"More animation","category":"More animation","oldKey":"DCLeagueofSuperPets_2022","previous":[],"poster":"d137.webp"}
+]},
+{"chapter":"Elseworlds","name":"","era":"Released","items":[
+  {"id":90,"title":"Joker","year":2019,"type":"Movie","world":"Earth-Phillips","category":"Elseworlds","oldKey":"Joker_2019","previous":[],"poster":"d90.webp"},
+  {"id":91,"title":"Joker: Folie à Deux","year":2024,"type":"Movie","world":"Earth-Phillips","category":"Elseworlds","oldKey":"JokerFolieDeux_2024","previous":[],"poster":"d91.webp"},
+  {"id":92,"title":"The Batman","year":2022,"type":"Movie","world":"Earth-Reeves","category":"Elseworlds","oldKey":"TheBatman_2022","previous":[],"poster":"d92.webp"},
+  {"id":93,"title":"The Penguin","year":2024,"type":"Series","world":"Earth-Reeves","category":"Elseworlds","oldKey":"ThePenguin_2024","previous":[],"poster":"d93.webp"}
+]},
+{"chapter":"DC Studios","name":"","era":"Released","items":[
+  {"id":94,"title":"Creature Commandos","year":2024,"type":"Series","world":"DCU","category":"DC Studios","oldKey":"CreatureCommandos_2024","previous":[],"poster":"d94.webp"},
+  {"id":95,"title":"Superman","year":2025,"type":"Movie","world":"DCU","category":"DC Studios","oldKey":"Superman_2025","previous":[],"poster":"d95.webp"},
+  {"id":96,"title":"Peacemaker (Season 2)","year":2025,"type":"Series","world":"DCU","category":"DC Studios","oldKey":"PeacemakerSeason2_2025","previous":[],"poster":"d71.webp"},
+  {"id":98,"title":"Supergirl","year":2026,"type":"Movie","world":"DCU","category":"DC Studios","oldKey":"SupergirlWomanofTomorrow_2026","previous":[],"poster":"d98.webp"},
+  {"id":97,"title":"Lanterns","year":2026,"type":"Series","world":"DCU","category":"DC Studios","oldKey":"Lanterns_2026","previous":[],"poster":"d97.webp"},
+  {"id":105,"title":"Clayface","year":2026,"type":"Movie","world":"DC Studios","category":"DC Studios","oldKey":"Clayface_2026","previous":[],"poster":"d105.webp"}
+]},
+{"chapter":"In development","name":"Release dates unconfirmed","era":"Upcoming","items":[
+  {"id":99,"title":"The Authority","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"TheAuthority_Unannounced","previous":[]},
+  {"id":100,"title":"The Brave and the Bold","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"TheBraveandtheBold_Unannounced","previous":[]},
+  {"id":101,"title":"Swamp Thing","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"SwampThing_Unannounced","previous":[]},
+  {"id":102,"title":"Paradise Lost","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"ParadiseLost_2026","previous":[]},
+  {"id":103,"title":"Booster Gold","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"BoosterGold_Unannounced","previous":[]},
+  {"id":104,"title":"Waller","year":"TBA","type":"Project","world":"DCU","category":"In development","oldKey":"Waller_2026","previous":[]}
+]}
+]

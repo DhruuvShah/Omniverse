@@ -1,0 +1,26 @@
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","SF Pro","Segoe UI Variable","Segoe UI",Inter,Arial,sans-serif}
+body,button,input,select,textarea{font-family:var(--sf)!important; -webkit-font-smoothing:antialiased}
+/* Keep native scrolling while hiding the track and thumb on both axes. */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
+@supports (appearance:base-select) and selector(::picker(select)){
+  #category, #category::picker(select){appearance:base-select}
+  #category{align-items:center}
+  #category::picker(select){
+    scrollbar-width:none;max-height:45dvh;overflow-y:auto;
+    background:var(--sheet);color:var(--ink);border:1px solid var(--edge);
+    border-radius:16px;padding:5px
+  }
+  #category option{padding:9px 12px;border-radius:11px}
+  #category option:is(:hover,:focus-visible,:checked){background:#ffffff19}
+}
+.glass{
+ background:linear-gradient(145deg,#ffffff0e,transparent 43%,#ffffff06),var(--tint,rgb(var(--apple-card, 25 27 32)/.69));
+ border:1px solid var(--edge,#ffffff24);
+ box-shadow:inset 0 1px 0 #ffffff24,inset 0 -1px 1px #ffffff08,0 4px 16px #0001;
+ backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%)
+}
+[data-lens]{position:relative;isolation:isolate}
+[data-lens] .lens{position:absolute;z-index:-1;pointer-events:none;overflow:hidden;border-radius:100px;transition:left .46s cubic-bezier(.23,1.35,.35,1),width .36s;box-shadow:inset 0 1px 1px #ffffff85,inset 0 -1px 2px #ffffff40,0 2px 8px #0003;background:#ffffff12}
+.lens i{display:block;width:100%;height:100%;background:linear-gradient(155deg,#ffffff59,transparent 45%,#ffffff29),#ffffff0f;border-radius:inherit}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
